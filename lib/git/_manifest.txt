@@ -1,0 +1,22 @@
+# Git Library Manifest
+# Dependency format: function_name: dependency1 dependency2 dependency3
+
+# Layer 1: Simple git operations
+which_identity:
+get_identity_config_value:
+ensure_global_gpg_format_ssh:
+show_signing_format_status: print_success print_info print_warn ensure_global_gpg_format_ssh
+
+# Layer 2: Config file management (depends on output functions from core)
+create_identity_gitconfig: print_info print_success print_dry print_error
+remove_identity_gitconfig: print_info print_warn
+
+# Layer 3: Conditional includes (depends on backup and output)
+add_conditional_include: print_warn print_success print_dry print_error print_info create_backup
+remove_conditional_include: print_info print_dry
+
+# Layer 4: Cleanup operations
+cleanup_orphaned_includes: print_info print_warn
+
+# Layer 5: Remote fixes
+fix_remotes: print_info print_success print_warn

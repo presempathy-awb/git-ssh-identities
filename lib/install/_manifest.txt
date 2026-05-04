@@ -1,0 +1,36 @@
+# Install Library Manifest
+# Dependency format: function_name: dependency1 dependency2 dependency3
+# Cross-library dependencies use format: library/function
+
+# Layer 1: Package lookup functions (no dependencies)
+get_git_package:
+get_ssh_client_package:
+get_ssh_server_package:
+get_curl_package:
+
+# Layer 2: Command generators (no dependencies)
+get_install_cmd:
+get_update_cmd:
+
+# Layer 3: Checker functions (no dependencies)
+is_git_installed:
+is_ssh_installed:
+is_curl_installed:
+is_ssh_agent_available:
+check_required_commands:
+
+# Layer 4: Utility functions
+get_missing_deps: is_git_installed is_ssh_installed is_curl_installed
+get_optional_tools:
+
+# Layer 5: Package installers
+install_package: core/print_info core/print_success core/print_error core/log_info core/log_error core/get_package_manager get_install_cmd
+install_git: core/print_info core/print_success core/log_info is_git_installed get_git_package install_package
+install_ssh_client: core/print_info core/print_success core/log_info is_ssh_installed get_ssh_client_package install_package
+install_ssh_server: core/print_info core/print_success core/log_info get_ssh_server_package install_package
+install_curl: core/print_info core/print_success core/log_info is_curl_installed get_curl_package install_package
+install_homebrew: core/print_header core/print_info core/print_success core/print_error core/log_info core/log_error core/is_macos
+
+# Layer 6: Main workflow functions
+install_dependencies: core/print_header core/print_info core/print_success core/print_warn core/print_error core/log_info core/log_error core/colors get_missing_deps install_git install_ssh_client install_curl
+install_optional_tools: core/print_header core/print_info core/print_success core/log_info core/log_error core/input get_optional_tools core/get_package_manager get_install_cmd install_package

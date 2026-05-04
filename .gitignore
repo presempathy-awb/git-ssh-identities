@@ -1,0 +1,20 @@
+# Debug / run logs
+debug.log
+debug-run.log
+*.log
+
+# Trunk (see .trunk/.gitignore for plugin cache)
+.trunk/plugins
+.trunk/*out
+.trunk/*logs
+.trunk/tmp
+.trunk/user_trunk.yaml
+.trunk/user.yaml
+
+# Local env (optional; remove if you want to track .env.example)
+.env
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db

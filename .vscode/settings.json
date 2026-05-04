@@ -1,0 +1,26 @@
+{
+  "files.autoSave": "onFocusChange",
+  "editor.defaultFormatter": "trunk.io",
+  "editor.wordWrap": "on",
+  "editor.tabSize": 2,
+  "editor.formatOnPaste": true,
+  "editor.autoIndentOnPaste": true,
+  "editor.formatOnSave": true,
+  "prettier.enable": false,
+  "prettier.requireConfig": true,
+  "[markdown]": {
+    "editor.defaultFormatter": "trunk.io"
+  },
+  "cSpell.diagnosticLevel": "Hint",
+  "cSpell.showStatus": true,
+  "[shellscript]": {
+    "editor.autoIndent": "advanced",
+    "editor.formatOnSave": true
+  },
+  "search.exclude": {
+    "**/lib/git-lib.compiled.sh": true,
+    "**/lib/git-lib.compiled.min.sh": true,
+    "**/git-setup.standalone.sh": true
+  },
+  "chat.extensionUnification": false
+}

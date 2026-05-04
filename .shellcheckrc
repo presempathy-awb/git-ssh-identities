@@ -1,0 +1,23 @@
+# ShellCheck configuration for POSIX sh scripts
+# These scripts are written for maximum portability (dash, busybox sh, etc.)
+
+# Force POSIX shell mode
+shell=sh
+
+# Disable bash-specific recommendations
+disable=SC2250  # Don't require braces around all variable references
+disable=SC2292  # Don't suggest [[ ]] - these are POSIX scripts using [ ]
+disable=SC2034  # Variables exported for use by sourced modules
+disable=SC2329  # Functions invoked indirectly via sourced modules
+disable=SC2249  # Case statements don't need default case
+disable=SC2012  # ls usage is intentional for simple listing
+disable=SC2312  # Command substitution masking is acceptable
+disable=SC1090  # Dynamic source files are intentional (modular design)
+disable=SC1091  # Not following sourced files - they exist at runtime
+disable=SC2181  # Checking $? is acceptable pattern for complex conditionals
+disable=SC2088  # Tilde in strings is intentional (for display)
+disable=SC2154  # Variables assigned via eval/indirect assignment
+disable=SC2317  # Functions invoked via eval or sourced modules
+disable=SC2016  # Single quotes intentional for literal output to users
+disable=SC2059  # Variables in printf format are intentional for dynamic formatting
+disable=SC2162  # read without -r is for POSIX compatibility

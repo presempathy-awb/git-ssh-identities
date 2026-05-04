@@ -1,0 +1,159 @@
+# Master Manifest - Auto-generated Cross-Library Loading Order
+# Generated: 2026-02-02 09:56:54 UTC
+# Total functions: 140 from 17 libraries
+#
+# Format: library/function: dependency1 dependency2 ...
+# Dependencies use library/function notation for cross-library refs
+
+
+# Layer 1 (Depth 0)
+backup/get_latest_backup:
+git/ensure_global_gpg_format_ssh:
+git/get_identity_config_value:
+github/get_github_username:
+github/test_github_auth:
+git/which_identity:
+install/check_required_commands:
+install/get_curl_package:
+install/get_git_package:
+install/get_install_cmd:
+install/get_optional_tools:
+install/get_ssh_client_package:
+install/get_ssh_server_package:
+install/get_update_cmd:
+install/is_curl_installed:
+install/is_git_installed:
+install/is_ssh_agent_available:
+install/is_ssh_installed:
+modes/show_help:
+ssh/ensure_ssh_agent:
+ssh/extract_non_andzsh_config:
+ssh/fix_permissions:
+ssh/generate_ssh_key:
+ssh/remove_from_allowed_signers:
+ssh/setup_allowed_signers:
+ssh/setup_known_hosts:
+ssh/ssh_globals:
+ssh/validate_ssh_config:
+wizard/print_github_token_instructions:
+
+# Layer 2 (Depth 1)
+backup/cleanup_old_backups: backup/print_dry backup/print_info
+backup/create_backup: backup/print_info backup/print_warn backup/print_dry backup/print_debug
+backup/list_backups: backup/print_warn
+backup/restore_git_config: backup/print_info backup/print_error backup/print_success backup/print_dry backup/get_latest_backup backup/get_file_mtime_human backup/prompt_yn
+backup/restore_ssh_config: backup/print_info backup/print_error backup/print_success backup/print_dry backup/get_latest_backup backup/get_file_mtime_human backup/prompt_yn
+core/get_all_contexts.sh: core/get_all_contexts.sh
+core/load_identity_state.sh: core/load_identity_state.sh
+core/remove_identity_state.sh: core/remove_identity_state.sh
+core/save_identity_state.sh: core/save_identity_state.sh
+core/select_identity_from_list.sh: core/select_identity_from_list.sh
+core/validate_context_name.sh: core/validate_context_name.sh
+core/validate_email.sh: core/validate_email.sh
+env/env_var_exists.sh: env/env_var_exists.sh
+env/get_env_var.sh: env/get_env_var.sh
+env/init_env_file.sh: env/init_env_file.sh
+env/remove_env_var.sh: env/remove_env_var.sh
+env/set_env_var.sh: env/set_env_var.sh
+file/check_needs_rebuild.sh: file/check_needs_rebuild.sh
+file/check_network.sh: file/check_network.sh
+file/cleanup_temp_files.sh: file/cleanup_temp_files.sh
+file/ensure_directories.sh: file/ensure_directories.sh
+file/get_file_mtime_human.sh: file/get_file_mtime_human.sh
+file/get_file_mtime.sh: file/get_file_mtime.sh
+file/get_file_perms.sh: file/get_file_perms.sh
+file/has_gnu_stat.sh: file/has_gnu_stat.sh
+file/load_and_check_rebuild.sh: file/load_and_check_rebuild.sh
+file/mktemp_tracked.sh: file/mktemp_tracked.sh
+file/prompt_rebuild.sh: file/prompt_rebuild.sh
+file/require_network.sh: file/require_network.sh
+file/timeout.sh: file/timeout.sh
+git/add_conditional_include: git/print_warn git/print_success git/print_dry git/print_error git/print_info git/create_backup
+git/cleanup_orphaned_includes: git/print_info git/print_warn
+git/create_identity_gitconfig: git/print_info git/print_success git/print_dry git/print_error
+git/fix_remotes: git/print_info git/print_success git/print_warn
+github/copy_key_to_clipboard: github/print_header github/print_error github/print_success github/print_warn github/print_info github/select_identity_from_list github/copy_to_clipboard
+github/test_all_connections: github/print_header github/print_info github/print_success github/print_warn github/get_all_contexts github/test_github_auth
+github/upload_key_to_github: github/print_info github/print_success github/print_error github/print_warn github/get_github_username
+github/verify_github_tokens: github/print_info github/print_success github/print_error github/print_warn github/to_upper github/get_env_var
+git/remove_conditional_include: git/print_info git/print_dry
+git/remove_identity_gitconfig: git/print_info git/print_warn
+git/show_signing_format_status: git/print_success git/print_info git/print_warn git/ensure_global_gpg_format_ssh
+input/prompt_choice.sh: input/prompt_choice.sh
+input/prompt.sh: input/prompt.sh
+input/prompt_yn.sh: input/prompt_yn.sh
+install/get_missing_deps: install/is_git_installed install/is_ssh_installed install/is_curl_installed
+install/install_homebrew: core/print_header core/print_info core/print_success core/print_error core/log_info core/log_error core/is_macos
+install/install_package: core/print_info core/print_success core/print_error core/log_info core/log_error core/get_package_manager install/get_install_cmd
+list/list_add.sh: list/list_add.sh
+list/list_contains.sh: list/list_contains.sh
+list/list_count.sh: list/list_count.sh
+list/list_env_vars.sh: list/list_env_vars.sh
+list/list_iterate.sh: list/list_iterate.sh
+log/log_error.sh: log/log_error.sh
+log/log_info.sh: log/log_info.sh
+log/log.sh: log/log.sh
+log/log_warn.sh: log/log_warn.sh
+modes/add_single_identity: modes/print_header modes/print_info modes/discover_existing_keys modes/get_key_count modes/select_key modes/generate_ssh_key modes/add_ssh_host_entry modes/create_identity_gitconfig modes/setup_allowed_signers modes/add_conditional_include modes/save_identity_state modes/upload_key_to_github modes/test_github_auth modes/prompt modes/prompt_yn modes/validate_email modes/to_upper modes/get_env_var modes/set_env_var modes/get_github_username
+modes/edit_identity: modes/print_header modes/print_info modes/print_success modes/print_error modes/print_warn modes/select_identity_from_list modes/save_identity_state modes/prompt modes/validate_email modes/add_conditional_include
+modes/export_config: modes/print_header modes/print_info modes/print_success modes/print_error modes/get_all_contexts
+modes/fix_failed_connections: modes/print_header modes/print_info modes/print_success modes/print_warn modes/get_all_contexts modes/test_github_auth modes/upload_key_to_github modes/get_env_var modes/to_upper
+modes/import_config: modes/print_header modes/print_info modes/print_success modes/print_error modes/print_warn modes/prompt_yn
+modes/list_identities: modes/print_header modes/print_info modes/print_success modes/get_all_contexts
+modes/remove_single_identity: modes/print_header modes/print_info modes/print_success modes/print_error modes/print_warn modes/select_identity_from_list modes/remove_ssh_host_entry modes/remove_identity_gitconfig modes/remove_conditional_include modes/remove_from_allowed_signers modes/remove_identity_state modes/prompt_yn
+modes/rotate_identity_key: modes/print_header modes/print_info modes/print_success modes/print_error modes/select_identity_from_list modes/generate_ssh_key modes/create_backup modes/remove_ssh_host_entry modes/add_ssh_host_entry modes/create_identity_gitconfig modes/setup_allowed_signers modes/load_identity_state modes/save_identity_state modes/upload_key_to_github modes/test_github_auth modes/prompt_yn modes/to_upper modes/get_env_var
+platform/detect_os.sh: platform/detect_os.sh
+platform/get_package_manager.sh: platform/get_package_manager.sh
+platform/has_sudo.sh: platform/has_sudo.sh
+platform/is_bsd.sh: platform/is_bsd.sh
+platform/is_linux.sh: platform/is_linux.sh
+platform/is_macos.sh: platform/is_macos.sh
+platform/is_windows.sh: platform/is_windows.sh
+sed/has_gnu_sed.sh: sed/has_gnu_sed.sh
+sed/sed_delete_block.sh: sed/sed_delete_block.sh
+sed/sed_delete.sh: sed/sed_delete.sh
+sed/sed_inplace.sh: sed/sed_inplace.sh
+ssh/discover_existing_keys: ssh/ssh_globals
+ssh/get_key_at_index: ssh/ssh_globals
+ssh/get_key_count: ssh/ssh_globals
+ssh/init_ssh_config: ssh/extract_non_andzsh_config
+string/basename.sh: string/basename.sh
+string/dirname.sh: string/dirname.sh
+string/get_ext.sh: string/get_ext.sh
+string/remove_ext.sh: string/remove_ext.sh
+string/to_lower.sh: string/to_lower.sh
+string/to_upper.sh: string/to_upper.sh
+ui/colors.sh: ui/colors.sh
+ui/copy_to_clipboard.sh: ui/copy_to_clipboard.sh
+ui/get_clipboard_cmd.sh: ui/get_clipboard_cmd.sh
+ui/print_debug.sh: ui/print_debug.sh
+ui/print_dry.sh: ui/print_dry.sh
+ui/print_error.sh: ui/print_error.sh
+ui/print_header.sh: ui/print_header.sh
+ui/print_info.sh: ui/print_info.sh
+ui/print_success.sh: ui/print_success.sh
+ui/print_warn.sh: ui/print_warn.sh
+wizard/print_manual_key_instructions: core/print_warn
+wizard/print_wizard_summary: core/print_header
+
+# Layer 3 (Depth 2)
+backup/restore_latest_backup: backup/print_header backup/print_error backup/print_success backup/list_backups backup/get_latest_backup backup/restore_ssh_config backup/restore_git_config
+install/install_curl: core/print_info core/print_success core/log_info install/is_curl_installed install/get_curl_package install/install_package
+install/install_git: core/print_info core/print_success core/log_info install/is_git_installed install/get_git_package install/install_package
+install/install_optional_tools: core/print_header core/print_info core/print_success core/log_info core/log_error core/input install/get_optional_tools core/get_package_manager install/get_install_cmd install/install_package
+install/install_ssh_client: core/print_info core/print_success core/log_info install/is_ssh_installed install/get_ssh_client_package install/install_package
+install/install_ssh_server: core/print_info core/print_success core/log_info install/get_ssh_server_package install/install_package
+modes/run_diagnostics: modes/print_header modes/print_info modes/print_success modes/print_warn modes/print_error modes/get_all_contexts modes/test_github_auth modes/which_identity git/show_signing_format_status
+modes/show_status_dashboard: modes/print_header modes/print_info modes/print_success modes/print_warn modes/get_all_contexts modes/which_identity modes/test_github_auth modes/fix_failed_connections modes/prompt_yn git/ensure_global_gpg_format_ssh
+ssh/add_ssh_host_entry: ssh/extract_non_andzsh_config ssh/validate_ssh_config ssh/init_ssh_config
+ssh/remove_ssh_host_entry: ssh/extract_non_andzsh_config ssh/init_ssh_config
+ssh/select_key: ssh/discover_existing_keys ssh/get_key_count ssh/get_key_at_index
+
+# Layer 4 (Depth 3)
+install/install_dependencies: core/print_header core/print_info core/print_success core/print_warn core/print_error core/log_info core/log_error core/colors install/get_missing_deps install/install_git install/install_ssh_client install/install_curl
+wizard/setup_identity: core/print_header core/print_error core/print_success core/print_warn core/print_info core/print_dry core/prompt core/prompt_yn core/validate_email core/to_upper core/get_env_var core/set_env_var ssh/discover_existing_keys ssh/get_key_count ssh/select_key ssh/generate_ssh_key ssh/add_ssh_host_entry ssh/setup_allowed_signers git/get_identity_config_value git/create_identity_gitconfig git/add_conditional_include core/save_identity_state github/get_github_username github/upload_key_to_github github/test_github_auth wizard/print_github_token_instructions wizard/print_manual_key_instructions
+
+# Layer 5 (Depth 4)
+wizard/run_wizard: core/print_header core/print_warn core/print_error core/print_info core/print_dry core/prompt core/prompt_yn core/validate_context_name core/log_info core/get_all_contexts ssh/ensure_ssh_agent ssh/fix_permissions ssh/discover_existing_keys ssh/init_ssh_config ssh/setup_known_hosts install/install_dependencies core/check_network wizard/setup_identity wizard/print_wizard_summary
+
+# End of master manifest - 140 functions in 5 layers

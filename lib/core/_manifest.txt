@@ -1,0 +1,7 @@
+get_all_contexts.sh
+load_identity_state.sh
+remove_identity_state.sh
+save_identity_state.sh
+select_identity_from_list.sh
+validate_context_name.sh
+validate_email.sh

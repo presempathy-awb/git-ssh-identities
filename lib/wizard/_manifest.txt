@@ -1,0 +1,18 @@
+# Wizard Library Manifest
+# Dependency format: function_name: dependency1 dependency2 dependency3
+# Cross-library dependencies: library/function_name
+
+# Layer 1: Helper messages (no external deps)
+print_github_token_instructions:
+
+# Layer 2: Helper messages (depends on core)
+print_manual_key_instructions: core/print_warn
+
+# Layer 3: Setup identity (depends on many libraries)
+setup_identity: core/print_header core/print_error core/print_success core/print_warn core/print_info core/print_dry core/prompt core/prompt_yn core/validate_email core/to_upper core/get_env_var core/set_env_var ssh/discover_existing_keys ssh/get_key_count ssh/select_key ssh/generate_ssh_key ssh/add_ssh_host_entry ssh/setup_allowed_signers git/get_identity_config_value git/create_identity_gitconfig git/add_conditional_include core/save_identity_state github/get_github_username github/upload_key_to_github github/test_github_auth print_github_token_instructions print_manual_key_instructions
+
+# Layer 4: Summary display
+print_wizard_summary: core/print_header
+
+# Layer 5: Main wizard workflow
+run_wizard: core/print_header core/print_warn core/print_error core/print_info core/print_dry core/prompt core/prompt_yn core/validate_context_name core/log_info core/get_all_contexts ssh/ensure_ssh_agent ssh/fix_permissions ssh/discover_existing_keys ssh/init_ssh_config ssh/setup_known_hosts install/install_dependencies core/check_network setup_identity print_wizard_summary

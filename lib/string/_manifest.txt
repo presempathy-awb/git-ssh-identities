@@ -1,0 +1,6 @@
+basename.sh
+dirname.sh
+get_ext.sh
+remove_ext.sh
+to_lower.sh
+to_upper.sh

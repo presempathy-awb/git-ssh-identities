@@ -1,0 +1,21 @@
+# Backup Library Manifest
+# Dependency format: function_name: dependency1 dependency2 dependency3
+
+# Layer 1: Simple lookups (no dependencies)
+get_latest_backup:
+
+# Layer 2: Display functions (basic dependencies)
+list_backups: print_warn
+
+# Layer 3: Backup creation (needs output functions)
+create_backup: print_info print_warn print_dry print_debug
+
+# Layer 4: Cleanup (needs output)
+cleanup_old_backups: print_dry print_info
+
+# Layer 5: Restore functions (depend on multiple layers)
+restore_ssh_config: print_info print_error print_success print_dry get_latest_backup get_file_mtime_human prompt_yn
+restore_git_config: print_info print_error print_success print_dry get_latest_backup get_file_mtime_human prompt_yn
+
+# Layer 6: High-level restore workflow
+restore_latest_backup: print_header print_error print_success list_backups get_latest_backup restore_ssh_config restore_git_config

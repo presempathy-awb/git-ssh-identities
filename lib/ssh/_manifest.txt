@@ -1,0 +1,32 @@
+# SSH Library Function Manifest
+# Format: function_name: dependency1 dependency2 dependency3
+# Lines starting with # are comments
+# Dependencies are space-separated, listed in load order
+
+# Layer 1: Global Variables (no dependencies)
+ssh_globals:
+
+# Layer 2: Key Discovery
+discover_existing_keys: ssh_globals
+get_key_count: ssh_globals
+get_key_at_index: ssh_globals
+
+# Layer 3: Key Selection (requires core lib functions)
+select_key: discover_existing_keys get_key_count get_key_at_index
+
+# Layer 4: Key Generation (requires core lib functions)
+generate_ssh_key:
+
+# Layer 5: Config Management
+extract_non_andzsh_config:
+validate_ssh_config:
+init_ssh_config: extract_non_andzsh_config
+add_ssh_host_entry: extract_non_andzsh_config validate_ssh_config init_ssh_config
+remove_ssh_host_entry: extract_non_andzsh_config init_ssh_config
+
+# Layer 6: Security & Signing
+setup_known_hosts:
+fix_permissions:
+ensure_ssh_agent:
+setup_allowed_signers:
+remove_from_allowed_signers:

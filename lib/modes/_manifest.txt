@@ -1,0 +1,27 @@
+# Modes Library Manifest
+# Dependency format: function_name: dependency1 dependency2 dependency3
+
+# Layer 1: Simple operations
+show_help:
+
+# Layer 2: List and status operations
+list_identities: print_header print_info print_success get_all_contexts
+fix_failed_connections: print_header print_info print_success print_warn get_all_contexts test_github_auth upload_key_to_github get_env_var to_upper
+show_status_dashboard: print_header print_info print_success print_warn get_all_contexts which_identity test_github_auth fix_failed_connections prompt_yn git/ensure_global_gpg_format_ssh
+
+# Layer 3: Add/remove identity operations
+add_single_identity: print_header print_info discover_existing_keys get_key_count select_key generate_ssh_key add_ssh_host_entry create_identity_gitconfig setup_allowed_signers add_conditional_include save_identity_state upload_key_to_github test_github_auth prompt prompt_yn validate_email to_upper get_env_var set_env_var get_github_username
+remove_single_identity: print_header print_info print_success print_error print_warn select_identity_from_list remove_ssh_host_entry remove_identity_gitconfig remove_conditional_include remove_from_allowed_signers remove_identity_state prompt_yn
+
+# Layer 4: Rotate key operations
+rotate_identity_key: print_header print_info print_success print_error select_identity_from_list generate_ssh_key create_backup remove_ssh_host_entry add_ssh_host_entry create_identity_gitconfig setup_allowed_signers load_identity_state save_identity_state upload_key_to_github test_github_auth prompt_yn to_upper get_env_var
+
+# Layer 5: Import/export operations
+export_config: print_header print_info print_success print_error get_all_contexts
+import_config: print_header print_info print_success print_error print_warn prompt_yn
+
+# Layer 6: Diagnostic operations
+run_diagnostics: print_header print_info print_success print_warn print_error get_all_contexts test_github_auth which_identity git/show_signing_format_status
+
+# Layer 7: Edit identity
+edit_identity: print_header print_info print_success print_error print_warn select_identity_from_list save_identity_state prompt validate_email add_conditional_include

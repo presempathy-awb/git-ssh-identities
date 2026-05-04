@@ -1,0 +1,10 @@
+colors.sh
+copy_to_clipboard.sh
+get_clipboard_cmd.sh
+print_debug.sh
+print_dry.sh
+print_error.sh
+print_header.sh
+print_info.sh
+print_success.sh
+print_warn.sh

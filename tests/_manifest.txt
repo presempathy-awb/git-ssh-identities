@@ -1,0 +1,11 @@
+# Tests Library Manifest
+# Functions for testing and benchmarking
+
+# Layer 1: Basic benchmarking
+benchmark_load_time:
+
+# Layer 2: Comparison (depends on benchmark_load_time)
+compare_load_times: benchmark_load_time
+
+# Layer 3: Verification
+verify_compilation:

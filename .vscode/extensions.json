@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "trunk.io"
+  ],
+  "unwantedRecommendations": [
+    "esbenp.prettier-vscode"
+  ]
+}

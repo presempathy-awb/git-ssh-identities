@@ -1,0 +1,7 @@
+detect_os.sh
+get_package_manager.sh
+has_sudo.sh
+is_bsd.sh
+is_linux.sh
+is_macos.sh
+is_windows.sh

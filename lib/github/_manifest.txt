@@ -1,0 +1,18 @@
+# GitHub Library Manifest
+# Dependency format: function_name: dependency1 dependency2 dependency3
+
+# Layer 1: GitHub API operations
+get_github_username:
+verify_github_tokens: print_info print_success print_error print_warn to_upper get_env_var
+
+# Layer 2: GitHub authentication testing
+test_github_auth:
+
+# Layer 3: Key upload operations (depends on GitHub API)
+upload_key_to_github: print_info print_success print_error print_warn get_github_username
+
+# Layer 4: Interactive operations (depends on multiple layers)
+copy_key_to_clipboard: print_header print_error print_success print_warn print_info select_identity_from_list copy_to_clipboard
+
+# Layer 5: Testing all connections
+test_all_connections: print_header print_info print_success print_warn get_all_contexts test_github_auth
